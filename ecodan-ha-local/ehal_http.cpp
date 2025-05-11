@@ -227,7 +227,14 @@ namespace ehal::http
 
         config.UniqueId = server.arg(F("unique_id"));
 
-        config.WifiSsid = server.arg(F("wifi_ssid"));
+        // Gestion du SSID caché
+        String wifiSsid = server.arg(F("wifi_ssid"));
+        if (wifiSsid == "hidden_ssid" && server.hasArg(F("hidden_ssid_input"))) {
+            config.WifiSsid = server.arg(F("hidden_ssid_input"));
+        } else {
+            config.WifiSsid = wifiSsid;
+        }
+        
         config.WifiPassword = server.arg(F("wifi_pw"));
 
         config.HostName = server.arg(F("hostname"));
