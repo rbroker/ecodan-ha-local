@@ -7,7 +7,22 @@ namespace ehal
      * by a network scan, without blocking page load. If any of the returned SSIDs match the SSID we've previously
      * saved in our preferences, then attempt to select it automatically.
      */
-    const char* SCRIPT_CONFIGURATION_PAGE PROGMEM = R"(function update_ssi() {
+    const char* SCRIPT_CONFIGURATION_PAGE PROGMEM = R"(function update_ssid_selection() {
+        let select = document.getElementById('wifi_ssid');
+        let hiddenSsidRow = document.getElementById('hidden_ssid_row');
+        let hiddenSsidInput = document.getElementById('hidden_ssid_input');
+        
+        if (select.value === 'hidden_ssid') {
+            hiddenSsidRow.style.display = 'flex';
+            hiddenSsidInput.required = true;
+        } else {
+            hiddenSsidRow.style.display = 'none';
+            hiddenSsidInput.required = false;
+        }
+        update_ssi();
+    }
+
+    function update_ssi() {
         let selected = document.getElementById('wifi_ssid');
         for (let i = 0; i < wifi.length; ++i) {
             if (wifi[i].ssid != selected.value)
@@ -57,7 +72,31 @@ namespace ehal
                     }
                     select.appendChild(option);
                 }
-                update_ssi();
+                
+                // Ajouter l'option "Réseau caché"
+                let hiddenOption = document.createElement('option');
+                hiddenOption.value = 'hidden_ssid';
+                hiddenOption.textContent = 'Réseau caché';
+                select.appendChild(hiddenOption);
+                
+                // Si le SSID actuel n'est pas dans la liste et n'est pas vide, c'est probablement un réseau caché
+                let ssidFound = false;
+                for (let i = 0; i < jsonResponse.wifi.length; ++i) {
+                    if (jsonResponse.wifi[i].ssid == '{{wifi_ssid}}') {
+                        ssidFound = true;
+                        break;
+                    }
+                }
+                
+                if (!ssidFound && '{{wifi_ssid}}' != '') {
+                    hiddenOption.selected = true;
+                    let hiddenSsidInput = document.getElementById('hidden_ssid_input');
+                    if (hiddenSsidInput) {
+                        hiddenSsidInput.value = '{{wifi_ssid}}';
+                    }
+                }
+                
+                update_ssid_selection();
             } else if (this.status == 202) {
                 window.setTimeout(inject_ssid_list, 500);
                 return;

@@ -90,8 +90,9 @@ namespace ehal
     <div class="row">
         <label  class="column column-25" for="wifi_ssid">WiFi SSID:</label>
         <div class="column column-75">
-            <select id="wifi_ssid" name="wifi_ssid" onchange='update_ssi()' style="width:90%;" required>
+            <select id="wifi_ssid" name="wifi_ssid" onchange='update_ssid_selection()' style="width:90%;" required>
                 <option id="pre-ssid" value="{{wifi_ssid}}">{{wifi_ssid}}</option>
+                <option value="hidden_ssid">Réseau caché</option>
             </select>
             <div id="ssi" class="signal-icon">
                 <div class="signal-bar"></div>
@@ -101,6 +102,10 @@ namespace ehal
                 <div class="signal-bar"></div>
             </div>
         </div>
+    </div>
+    <div class="row" id="hidden_ssid_row" style="display:none;">
+        <label class="column column-25" for="hidden_ssid_input">Nom du réseau:</label>
+        <input class="column column-75" type="text" id="hidden_ssid_input" name="hidden_ssid_input" value="" />
     </div>
     <div class="row">
         <label class="column column-25" for="wifi_pw">WiFi Password:</label>
