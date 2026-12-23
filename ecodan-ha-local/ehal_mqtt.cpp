@@ -874,7 +874,8 @@ off
         case SensorType::LIVE_POWER:
             payloadJson[F("unit_of_meas")] = F("kW");
             payloadJson[F("icon")] = F("mdi:lightning-bolt");
-            payloadJson[F("dev_cla")] = F("energy");
+            payloadJson[F("stat_cla")] = F("measurement");
+            payloadJson[F("dev_cla")] = F("power");
             break;
 
         case SensorType::FREQUENCY:
